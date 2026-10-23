@@ -1,0 +1,11 @@
+{
+  "servers": [
+    {
+      "id": "sourcekit",
+      "name": "SourceKit-LSP",
+      "command": "sourcekit-lsp",
+      "transport": "stdio",
+      "languages": ["swift"]
+    }
+  ]
+}

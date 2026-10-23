@@ -1,0 +1,17 @@
+{
+  "Hello from Rivet": {
+    "prefix": "hello",
+    "body": ["// Hello from a Rivet extension", "$0"],
+    "scope": "*"
+  },
+  "Zig main": {
+    "prefix": "zmain",
+    "body": ["pub fn main() void {", "    $0", "}"],
+    "scope": "zig"
+  },
+  "HTML document": {
+    "prefix": "html5",
+    "body": ["<!doctype html>", "<html lang=\"en\">", "<head>", "  <meta charset=\"utf-8\">", "  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">", "  <title>$1</title>", "</head>", "<body>", "  $0", "</body>", "</html>"],
+    "scope": "html"
+  }
+}

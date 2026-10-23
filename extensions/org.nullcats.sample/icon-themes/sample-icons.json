@@ -1,0 +1,17 @@
+{
+  "name": "Sample Icons",
+  "files": {
+    "swift": { "symbol": "swift", "color": "#F0713A" },
+    "zig": { "text": "Z", "color": "#F7A41D" },
+    "json": { "text": "{}", "color": "#D9C45B" },
+    "md": { "symbol": "text.alignleft", "color": "#8FA4B8" },
+    "png": { "symbol": "photo", "color": "#B48CF0" }
+  },
+  "default": { "symbol": "doc.text", "color": "#8FA4B8" },
+  "folders": {
+    "src": { "symbol": "folder.fill", "color": "#64D2FF" },
+    "themes": { "symbol": "paintpalette.fill", "color": "#FF375F" }
+  },
+  "folder": { "symbol": "folder", "color": "#64D2FF" },
+  "folderOpen": { "symbol": "folder.fill", "color": "#64D2FF" }
+}

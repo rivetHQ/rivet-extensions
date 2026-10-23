@@ -1,0 +1,30 @@
+{
+  "name": "Simple Icons",
+  "files": {
+    "swift": { "text": "SW", "color": "#F0713A" },
+    "js": { "text": "JS", "color": "#F0D35B" },
+    "mjs": { "text": "JS", "color": "#F0D35B" },
+    "ts": { "text": "TS", "color": "#5B9DF0" },
+    "tsx": { "text": "TS", "color": "#5B9DF0" },
+    "py": { "text": "PY", "color": "#6FB6E8" },
+    "rs": { "text": "RS", "color": "#E89A6B" },
+    "go": { "text": "GO", "color": "#63D2D8" },
+    "html": { "text": "H", "color": "#E8733F" },
+    "css": { "text": "#", "color": "#64A8F0" },
+    "json": { "text": "{}", "color": "#D9C45B" },
+    "md": { "symbol": "text.alignleft", "color": "#8FA4B8" },
+    "sh": { "text": "$", "color": "#8CCB8C" },
+    "png": { "symbol": "photo", "color": "#B48CF0" },
+    "jpg": { "symbol": "photo", "color": "#B48CF0" }
+  },
+  "default": { "symbol": "doc.text", "color": "#8FA4B8" },
+  "folders": {
+    "src": { "symbol": "chevron.left.forwardslash.chevron.right", "color": "#30D158" },
+    "app": { "symbol": "app.fill", "color": "#5E5CE6" },
+    "tests": { "symbol": "checkmark.seal.fill", "color": "#FF9F0A" },
+    "themes": { "symbol": "paintpalette.fill", "color": "#FF375F" },
+    "node_modules": { "symbol": "shippingbox.fill", "color": "#BF5AF2" }
+  },
+  "folder": { "symbol": "folder", "color": "#64D2FF" },
+  "folderOpen": { "symbol": "folder.fill", "color": "#64D2FF" }
+}

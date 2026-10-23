@@ -1,0 +1,11 @@
+id = "dev.rivet.nord"
+name = "Nord"
+version = "1.0.0"
+schema_version = 1
+authors = ["Rivet community"]
+description = "An arctic, north-bluish dark theme ported from the Nord palette."
+repository = "https://github.com/nullcatsHQ/rivet-extensions/tree/main/extensions/dev.rivet.nord"
+provides = ["themes"]
+categories = ["themes"]
+symbol = "snowflake"
+tint = "#88C0D0"

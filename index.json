@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "updated": "2026-10-23",
+  "extensions": [
+    {
+      "id": "dev.rivet.nord",
+      "name": "Nord",
+      "version": "1.0.0",
+      "summary": "An arctic, north-bluish dark theme ported from the Nord palette.",
+      "authors": [
+        "Rivet community"
+      ],
+      "repository": "https://github.com/nullcatsHQ/rivet-extensions/tree/main/extensions/dev.rivet.nord",
+      "categories": [
+        "themes"
+      ],
+      "provides": [
+        "themes"
+      ],
+      "symbol": "snowflake",
+      "tint": "#88C0D0",
+      "files": {
+        "extension.toml": "id = \"dev.rivet.nord\"\nname = \"Nord\"\nversion = \"1.0.0\"\nschema_version = 1\nauthors = [\"Rivet community\"]\ndescription = \"An arctic, north-bluish dark theme ported from the Nord palette.\"\nrepository = \"https://github.com/nullcatsHQ/rivet-extensions/tree/main/extensions/dev.rivet.nord\"\nprovides = [\"themes\"]\ncategories = [\"themes\"]\nsymbol = \"snowflake\"\ntint = \"#88C0D0\"\n",
+        "themes/nord.json": "{\n  \"name\": \"Nord\",\n  \"type\": \"dark\",\n  \"colors\": {\n    \"editor.background\": \"#2E3440\",\n    \"editor.foreground\": \"#D8DEE9\",\n    \"editor.lineHighlightBackground\": \"#3B4252\",\n    \"editorCursor.foreground\": \"#88C0D0\",\n    \"editor.selectionBackground\": \"#434C5E\",\n    \"editorLineNumber.foreground\": \"#616E88\",\n    \"editorLineNumber.activeForeground\": \"#88C0D0\"\n  },\n  \"tokenColors\": [\n    { \"scope\": \"comment\", \"settings\": { \"foreground\": \"#616E88\", \"fontStyle\": \"italic\" } },\n    { \"scope\": \"string\", \"settings\": { \"foreground\": \"#A3BE8C\" } },\n    { \"scope\": \"constant.numeric\", \"settings\": { \"foreground\": \"#B48EAD\" } },\n    { \"scope\": \"constant.language\", \"settings\": { \"foreground\": \"#81A1C1\" } },\n    { \"scope\": \"keyword\", \"settings\": { \"foreground\": \"#81A1C1\" } },\n    { \"scope\": \"entity.name.function\", \"settings\": { \"foreground\": \"#88C0D0\" } },\n    { \"scope\": \"entity.name.type\", \"settings\": { \"foreground\": \"#8FBCBB\" } },\n    { \"scope\": \"entity.name.tag\", \"settings\": { \"foreground\": \"#BF616A\" } },\n    { \"scope\": \"entity.other.attribute-name\", \"settings\": { \"foreground\": \"#EBCB8B\" } }\n  ]\n}\n"
+      }
+    },
+    {
+      "id": "org.nullcats.sample",
+      "name": "Rivet Sample",
+      "version": "1.1.0",
+      "summary": "A small reference package: a dusk theme, file icons, snippets, Zig language rules and example MCP, LSP and DAP declarations.",
+      "authors": [
+        "nullCats"
+      ],
+      "repository": "https://github.com/nullcatsHQ/rivet-extensions/tree/main/extensions/org.nullcats.sample",
+      "categories": [
+        "themes",
+        "icons",
+        "snippets",
+        "languages",
+        "tools"
+      ],
+      "provides": [
+        "themes",
+        "icon-themes",
+        "snippets",
+        "languages",
+        "mcp-servers",
+        "language-servers",
+        "debug-adapters"
+      ],
+      "symbol": "sparkles",
+      "tint": "#7DD3FC",
+      "files": {
+        "debuggers/adapters.json": "{\n  \"adapters\": [\n    {\n      \"id\": \"lldb\",\n      \"name\": \"LLDB\",\n      \"command\": \"lldb-dap\",\n      \"transport\": \"stdio\",\n      \"languages\": [\"swift\", \"c\", \"cpp\"]\n    }\n  ]\n}\n",
+        "extension.toml": "id = \"org.nullcats.sample\"\nname = \"Rivet Sample\"\nversion = \"1.1.0\"\nschema_version = 1\nauthors = [\"nullCats\"]\ndescription = \"A small reference package: a dusk theme, file icons, snippets, Zig language rules and example MCP, LSP and DAP declarations.\"\nrepository = \"https://github.com/nullcatsHQ/rivet-extensions/tree/main/extensions/org.nullcats.sample\"\nprovides = [\"themes\", \"icon-themes\", \"snippets\", \"languages\", \"mcp-servers\", \"language-servers\", \"debug-adapters\"]\ncategories = [\"themes\", \"icons\", \"snippets\", \"languages\", \"tools\"]\nsymbol = \"sparkles\"\ntint = \"#7DD3FC\"\n",
+        "icon-themes/sample-icons.json": "{\n  \"name\": \"Sample Icons\",\n  \"files\": {\n    \"swift\": { \"symbol\": \"swift\", \"color\": \"#F0713A\" },\n    \"zig\": { \"text\": \"Z\", \"color\": \"#F7A41D\" },\n    \"json\": { \"text\": \"{}\", \"color\": \"#D9C45B\" },\n    \"md\": { \"symbol\": \"text.alignleft\", \"color\": \"#8FA4B8\" },\n    \"png\": { \"symbol\": \"photo\", \"color\": \"#B48CF0\" }\n  },\n  \"default\": { \"symbol\": \"doc.text\", \"color\": \"#8FA4B8\" },\n  \"folders\": {\n    \"src\": { \"symbol\": \"folder.fill\", \"color\": \"#64D2FF\" },\n    \"themes\": { \"symbol\": \"paintpalette.fill\", \"color\": \"#FF375F\" }\n  },\n  \"folder\": { \"symbol\": \"folder\", \"color\": \"#64D2FF\" },\n  \"folderOpen\": { \"symbol\": \"folder.fill\", \"color\": \"#64D2FF\" }\n}\n",
+        "language-servers/servers.json": "{\n  \"servers\": [\n    {\n      \"id\": \"sourcekit\",\n      \"name\": \"SourceKit-LSP\",\n      \"command\": \"sourcekit-lsp\",\n      \"transport\": \"stdio\",\n      \"languages\": [\"swift\"]\n    }\n  ]\n}\n",
+        "languages/zig/language.toml": "id = \"zig\"\nname = \"Zig\"\nextensions = [\"zig\", \"zon\"]\nline_comment = \"//\"\nblock_comment_start = \"/*\"\nblock_comment_end = \"*/\"\nkeywords = [\"const\", \"var\", \"fn\", \"pub\", \"return\", \"if\", \"else\", \"while\", \"for\", \"switch\", \"break\", \"continue\", \"defer\", \"errdefer\", \"try\", \"catch\", \"test\", \"comptime\", \"inline\", \"export\", \"extern\", \"struct\", \"enum\", \"union\", \"opaque\", \"error\", \"orelse\", \"and\", \"or\", \"unreachable\", \"async\", \"await\", \"suspend\", \"resume\", \"usingnamespace\"]\ntypes = [\"void\", \"bool\", \"anytype\", \"type\", \"anyerror\", \"comptime_int\", \"comptime_float\", \"usize\", \"isize\", \"u8\", \"u16\", \"u32\", \"u64\", \"i8\", \"i16\", \"i32\", \"i64\", \"f16\", \"f32\", \"f64\", \"f80\", \"f128\"]\n",
+        "mcp/servers.json": "{\n  \"servers\": [\n    {\n      \"id\": \"example\",\n      \"name\": \"Example MCP server\",\n      \"url\": \"https://example.com/mcp\",\n      \"transport\": \"http\",\n      \"enabled\": false\n    }\n  ]\n}\n",
+        "snippets/snippets.json": "{\n  \"Hello from Rivet\": {\n    \"prefix\": \"hello\",\n    \"body\": [\"// Hello from a Rivet extension\", \"$0\"],\n    \"scope\": \"*\"\n  },\n  \"Zig main\": {\n    \"prefix\": \"zmain\",\n    \"body\": [\"pub fn main() void {\", \"    $0\", \"}\"],\n    \"scope\": \"zig\"\n  },\n  \"HTML document\": {\n    \"prefix\": \"html5\",\n    \"body\": [\"<!doctype html>\", \"<html lang=\\\"en\\\">\", \"<head>\", \"  <meta charset=\\\"utf-8\\\">\", \"  <meta name=\\\"viewport\\\" content=\\\"width=device-width, initial-scale=1\\\">\", \"  <title>$1</title>\", \"</head>\", \"<body>\", \"  $0\", \"</body>\", \"</html>\"],\n    \"scope\": \"html\"\n  }\n}\n",
+        "themes/sample-dusk.json": "{\n  \"name\": \"Sample Dusk\",\n  \"type\": \"dark\",\n  \"colors\": {\n    \"editor.background\": \"#11151D\",\n    \"editor.foreground\": \"#D7E0EA\",\n    \"editor.lineHighlightBackground\": \"#1A2130\",\n    \"editorCursor.foreground\": \"#7DD3FC\",\n    \"editor.selectionBackground\": \"#25405A\",\n    \"editorLineNumber.foreground\": \"#5B7088\",\n    \"editorLineNumber.activeForeground\": \"#7DD3FC\"\n  },\n  \"tokenColors\": [\n    { \"scope\": \"comment\", \"settings\": { \"foreground\": \"#6B7C8F\", \"fontStyle\": \"italic\" } },\n    { \"scope\": \"string\", \"settings\": { \"foreground\": \"#A7D37A\" } },\n    { \"scope\": \"constant.numeric\", \"settings\": { \"foreground\": \"#F0A46B\" } },\n    { \"scope\": \"constant.language\", \"settings\": { \"foreground\": \"#F0C674\" } },\n    { \"scope\": \"keyword\", \"settings\": { \"foreground\": \"#C6A0F6\" } },\n    { \"scope\": \"entity.name.function\", \"settings\": { \"foreground\": \"#7DD3FC\" } },\n    { \"scope\": \"entity.name.type\", \"settings\": { \"foreground\": \"#F0C674\" } },\n    { \"scope\": \"entity.name.tag\", \"settings\": { \"foreground\": \"#F28FAD\" } },\n    { \"scope\": \"entity.other.attribute-name\", \"settings\": { \"foreground\": \"#F0C674\" } }\n  ]\n}\n"
+      }
+    },
+    {
+      "id": "dev.rivet.simple-icons",
+      "name": "Simple Icons",
+      "version": "1.0.0",
+      "summary": "A restrained file-icon theme with colour-coded languages and folders.",
+      "authors": [
+        "Rivet community"
+      ],
+      "repository": "https://github.com/nullcatsHQ/rivet-extensions/tree/main/extensions/dev.rivet.simple-icons",
+      "categories": [
+        "icons"
+      ],
+      "provides": [
+        "icon-themes"
+      ],
+      "symbol": "square.grid.2x2.fill",
+      "tint": "#64D2FF",
+      "files": {
+        "extension.toml": "id = \"dev.rivet.simple-icons\"\nname = \"Simple Icons\"\nversion = \"1.0.0\"\nschema_version = 1\nauthors = [\"Rivet community\"]\ndescription = \"A restrained file-icon theme with colour-coded languages and folders.\"\nrepository = \"https://github.com/nullcatsHQ/rivet-extensions/tree/main/extensions/dev.rivet.simple-icons\"\nprovides = [\"icon-themes\"]\ncategories = [\"icons\"]\nsymbol = \"square.grid.2x2.fill\"\ntint = \"#64D2FF\"\n",
+        "icon-themes/simple-icons.json": "{\n  \"name\": \"Simple Icons\",\n  \"files\": {\n    \"swift\": { \"text\": \"SW\", \"color\": \"#F0713A\" },\n    \"js\": { \"text\": \"JS\", \"color\": \"#F0D35B\" },\n    \"mjs\": { \"text\": \"JS\", \"color\": \"#F0D35B\" },\n    \"ts\": { \"text\": \"TS\", \"color\": \"#5B9DF0\" },\n    \"tsx\": { \"text\": \"TS\", \"color\": \"#5B9DF0\" },\n    \"py\": { \"text\": \"PY\", \"color\": \"#6FB6E8\" },\n    \"rs\": { \"text\": \"RS\", \"color\": \"#E89A6B\" },\n    \"go\": { \"text\": \"GO\", \"color\": \"#63D2D8\" },\n    \"html\": { \"text\": \"H\", \"color\": \"#E8733F\" },\n    \"css\": { \"text\": \"#\", \"color\": \"#64A8F0\" },\n    \"json\": { \"text\": \"{}\", \"color\": \"#D9C45B\" },\n    \"md\": { \"symbol\": \"text.alignleft\", \"color\": \"#8FA4B8\" },\n    \"sh\": { \"text\": \"$\", \"color\": \"#8CCB8C\" },\n    \"png\": { \"symbol\": \"photo\", \"color\": \"#B48CF0\" },\n    \"jpg\": { \"symbol\": \"photo\", \"color\": \"#B48CF0\" }\n  },\n  \"default\": { \"symbol\": \"doc.text\", \"color\": \"#8FA4B8\" },\n  \"folders\": {\n    \"src\": { \"symbol\": \"chevron.left.forwardslash.chevron.right\", \"color\": \"#30D158\" },\n    \"app\": { \"symbol\": \"app.fill\", \"color\": \"#5E5CE6\" },\n    \"tests\": { \"symbol\": \"checkmark.seal.fill\", \"color\": \"#FF9F0A\" },\n    \"themes\": { \"symbol\": \"paintpalette.fill\", \"color\": \"#FF375F\" },\n    \"node_modules\": { \"symbol\": \"shippingbox.fill\", \"color\": \"#BF5AF2\" }\n  },\n  \"folder\": { \"symbol\": \"folder\", \"color\": \"#64D2FF\" },\n  \"folderOpen\": { \"symbol\": \"folder.fill\", \"color\": \"#64D2FF\" }\n}\n"
+      }
+    },
+    {
+      "id": "dev.rivet.tokyo-night",
+      "name": "Tokyo Night",
+      "version": "1.0.0",
+      "summary": "A clean, dark theme inspired by the lights of Tokyo at night.",
+      "authors": [
+        "Rivet community"
+      ],
+      "repository": "https://github.com/nullcatsHQ/rivet-extensions/tree/main/extensions/dev.rivet.tokyo-night",
+      "categories": [
+        "themes"
+      ],
+      "provides": [
+        "themes"
+      ],
+      "symbol": "moon.stars.fill",
+      "tint": "#BB9AF7",
+      "files": {
+        "extension.toml": "id = \"dev.rivet.tokyo-night\"\nname = \"Tokyo Night\"\nversion = \"1.0.0\"\nschema_version = 1\nauthors = [\"Rivet community\"]\ndescription = \"A clean, dark theme inspired by the lights of Tokyo at night.\"\nrepository = \"https://github.com/nullcatsHQ/rivet-extensions/tree/main/extensions/dev.rivet.tokyo-night\"\nprovides = [\"themes\"]\ncategories = [\"themes\"]\nsymbol = \"moon.stars.fill\"\ntint = \"#BB9AF7\"\n",
+        "themes/tokyo-night.json": "{\n  \"name\": \"Tokyo Night\",\n  \"type\": \"dark\",\n  \"colors\": {\n    \"editor.background\": \"#1A1B26\",\n    \"editor.foreground\": \"#C0CAF5\",\n    \"editor.lineHighlightBackground\": \"#24283B\",\n    \"editorCursor.foreground\": \"#7AA2F7\",\n    \"editor.selectionBackground\": \"#33467C\",\n    \"editorLineNumber.foreground\": \"#565F89\",\n    \"editorLineNumber.activeForeground\": \"#7AA2F7\"\n  },\n  \"tokenColors\": [\n    { \"scope\": \"comment\", \"settings\": { \"foreground\": \"#565F89\", \"fontStyle\": \"italic\" } },\n    { \"scope\": \"string\", \"settings\": { \"foreground\": \"#9ECE6A\" } },\n    { \"scope\": \"constant.numeric\", \"settings\": { \"foreground\": \"#FF9E64\" } },\n    { \"scope\": \"constant.language\", \"settings\": { \"foreground\": \"#FF9E64\" } },\n    { \"scope\": \"keyword\", \"settings\": { \"foreground\": \"#BB9AF7\" } },\n    { \"scope\": \"entity.name.function\", \"settings\": { \"foreground\": \"#7AA2F7\" } },\n    { \"scope\": \"entity.name.type\", \"settings\": { \"foreground\": \"#2AC3DE\" } },\n    { \"scope\": \"entity.name.tag\", \"settings\": { \"foreground\": \"#F7768E\" } },\n    { \"scope\": \"entity.other.attribute-name\", \"settings\": { \"foreground\": \"#E0AF68\" } }\n  ]\n}\n"
+      }
+    },
+    {
+      "id": "dev.rivet.zig",
+      "name": "Zig",
+      "version": "1.0.0",
+      "summary": "Zig syntax rules, comment toggles and snippets for .zig and .zon files.",
+      "authors": [
+        "Rivet community"
+      ],
+      "repository": "https://github.com/nullcatsHQ/rivet-extensions/tree/main/extensions/dev.rivet.zig",
+      "categories": [
+        "languages",
+        "snippets"
+      ],
+      "provides": [
+        "languages",
+        "snippets"
+      ],
+      "symbol": "bolt.fill",
+      "tint": "#F7A41D",
+      "files": {
+        "extension.toml": "id = \"dev.rivet.zig\"\nname = \"Zig\"\nversion = \"1.0.0\"\nschema_version = 1\nauthors = [\"Rivet community\"]\ndescription = \"Zig syntax rules, comment toggles and snippets for .zig and .zon files.\"\nrepository = \"https://github.com/nullcatsHQ/rivet-extensions/tree/main/extensions/dev.rivet.zig\"\nprovides = [\"languages\", \"snippets\"]\ncategories = [\"languages\", \"snippets\"]\nsymbol = \"bolt.fill\"\ntint = \"#F7A41D\"\n",
+        "languages/zig/language.toml": "id = \"zig\"\nname = \"Zig\"\nextensions = [\"zig\", \"zon\"]\nline_comment = \"//\"\nblock_comment_start = \"/*\"\nblock_comment_end = \"*/\"\nkeywords = [\"const\", \"var\", \"fn\", \"pub\", \"return\", \"if\", \"else\", \"while\", \"for\", \"switch\", \"break\", \"continue\", \"defer\", \"errdefer\", \"try\", \"catch\", \"test\", \"comptime\", \"inline\", \"export\", \"extern\", \"struct\", \"enum\", \"union\", \"opaque\", \"error\", \"orelse\", \"and\", \"or\", \"unreachable\", \"async\", \"await\", \"suspend\", \"resume\", \"usingnamespace\"]\ntypes = [\"void\", \"bool\", \"anytype\", \"type\", \"anyerror\", \"comptime_int\", \"comptime_float\", \"usize\", \"isize\", \"u8\", \"u16\", \"u32\", \"u64\", \"i8\", \"i16\", \"i32\", \"i64\", \"f16\", \"f32\", \"f64\", \"f80\", \"f128\"]\n",
+        "snippets/snippets.json": "{\n  \"Zig main\": {\n    \"prefix\": \"zmain\",\n    \"body\": [\"pub fn main() void {\", \"    $0\", \"}\"],\n    \"scope\": \"zig\"\n  },\n  \"Zig test\": {\n    \"prefix\": \"ztest\",\n    \"body\": [\"test \\\"$1\\\" {\", \"    $0\", \"}\"],\n    \"scope\": \"zig\"\n  },\n  \"Zig struct\": {\n    \"prefix\": \"zstruct\",\n    \"body\": [\"const $1 = struct {\", \"    $0\", \"};\"],\n    \"scope\": \"zig\"\n  }\n}\n"
+      }
+    }
+  ]
+}

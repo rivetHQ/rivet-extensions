@@ -1,0 +1,11 @@
+{
+  "servers": [
+    {
+      "id": "example",
+      "name": "Example MCP server",
+      "url": "https://example.com/mcp",
+      "transport": "http",
+      "enabled": false
+    }
+  ]
+}

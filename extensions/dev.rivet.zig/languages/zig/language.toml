@@ -1,0 +1,8 @@
+id = "zig"
+name = "Zig"
+extensions = ["zig", "zon"]
+line_comment = "//"
+block_comment_start = "/*"
+block_comment_end = "*/"
+keywords = ["const", "var", "fn", "pub", "return", "if", "else", "while", "for", "switch", "break", "continue", "defer", "errdefer", "try", "catch", "test", "comptime", "inline", "export", "extern", "struct", "enum", "union", "opaque", "error", "orelse", "and", "or", "unreachable", "async", "await", "suspend", "resume", "usingnamespace"]
+types = ["void", "bool", "anytype", "type", "anyerror", "comptime_int", "comptime_float", "usize", "isize", "u8", "u16", "u32", "u64", "i8", "i16", "i32", "i64", "f16", "f32", "f64", "f80", "f128"]

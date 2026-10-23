@@ -1,0 +1,17 @@
+{
+  "Zig main": {
+    "prefix": "zmain",
+    "body": ["pub fn main() void {", "    $0", "}"],
+    "scope": "zig"
+  },
+  "Zig test": {
+    "prefix": "ztest",
+    "body": ["test \"$1\" {", "    $0", "}"],
+    "scope": "zig"
+  },
+  "Zig struct": {
+    "prefix": "zstruct",
+    "body": ["const $1 = struct {", "    $0", "};"],
+    "scope": "zig"
+  }
+}

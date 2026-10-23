@@ -1,0 +1,52 @@
+name: Registry
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: registry-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate packages
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build index
+        run: node scripts/build-index.mjs
+      - name: Check formatting
+        run: node -e "JSON.parse(require('fs').readFileSync('index.json','utf8')); console.log('index.json is valid JSON')"
+
+  publish:
+    name: Rebuild index
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Rebuild
+        run: node scripts/build-index.mjs
+      - name: Commit index
+        run: |
+          if git diff --quiet -- index.json; then
+            echo "index.json is already current"
+            exit 0
+          fi
+          git config user.name "rivet-registry[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.json
+          git commit -m "Rebuild registry index"
+          git push

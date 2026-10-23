@@ -1,0 +1,24 @@
+{
+  "name": "Sample Dusk",
+  "type": "dark",
+  "colors": {
+    "editor.background": "#11151D",
+    "editor.foreground": "#D7E0EA",
+    "editor.lineHighlightBackground": "#1A2130",
+    "editorCursor.foreground": "#7DD3FC",
+    "editor.selectionBackground": "#25405A",
+    "editorLineNumber.foreground": "#5B7088",
+    "editorLineNumber.activeForeground": "#7DD3FC"
+  },
+  "tokenColors": [
+    { "scope": "comment", "settings": { "foreground": "#6B7C8F", "fontStyle": "italic" } },
+    { "scope": "string", "settings": { "foreground": "#A7D37A" } },
+    { "scope": "constant.numeric", "settings": { "foreground": "#F0A46B" } },
+    { "scope": "constant.language", "settings": { "foreground": "#F0C674" } },
+    { "scope": "keyword", "settings": { "foreground": "#C6A0F6" } },
+    { "scope": "entity.name.function", "settings": { "foreground": "#7DD3FC" } },
+    { "scope": "entity.name.type", "settings": { "foreground": "#F0C674" } },
+    { "scope": "entity.name.tag", "settings": { "foreground": "#F28FAD" } },
+    { "scope": "entity.other.attribute-name", "settings": { "foreground": "#F0C674" } }
+  ]
+}

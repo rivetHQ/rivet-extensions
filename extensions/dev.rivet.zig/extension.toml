@@ -1,0 +1,11 @@
+id = "dev.rivet.zig"
+name = "Zig"
+version = "1.0.0"
+schema_version = 1
+authors = ["Rivet community"]
+description = "Zig syntax rules, comment toggles and snippets for .zig and .zon files."
+repository = "https://github.com/nullcatsHQ/rivet-extensions/tree/main/extensions/dev.rivet.zig"
+provides = ["languages", "snippets"]
+categories = ["languages", "snippets"]
+symbol = "bolt.fill"
+tint = "#F7A41D"

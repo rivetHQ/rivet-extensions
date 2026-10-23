@@ -1,0 +1,11 @@
+id = "dev.rivet.tokyo-night"
+name = "Tokyo Night"
+version = "1.0.0"
+schema_version = 1
+authors = ["Rivet community"]
+description = "A clean, dark theme inspired by the lights of Tokyo at night."
+repository = "https://github.com/nullcatsHQ/rivet-extensions/tree/main/extensions/dev.rivet.tokyo-night"
+provides = ["themes"]
+categories = ["themes"]
+symbol = "moon.stars.fill"
+tint = "#BB9AF7"
