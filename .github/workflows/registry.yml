@@ -18,12 +18,41 @@ jobs:
     name: Validate packages
     runs-on: ubuntu-latest
     steps:
+      # Packages are git submodules, so they must be checked out too.
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          submodules: recursive
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+
+      - name: Check one extension per PR
+        if: github.event_name == 'pull_request'
+        run: |
+          base="${{ github.event.pull_request.base.sha }}"
+          ids=$(
+            {
+              # Entries added or removed in extensions.toml
+              git diff --unified=0 "$base" -- extensions.toml \
+                | grep -E '^[+-]\[' || true
+              # Submodule paths touched
+              git diff --name-only "$base" -- extensions \
+                | grep -v '\.gitkeep$' || true
+            } | sort -u | wc -l
+          )
+          echo "Extensions touched: $ids"
+          if [ "$ids" -gt 1 ]; then
+            echo "A pull request may add or update exactly one extension."
+            exit 1
+          fi
+          if [ "$ids" -eq 0 ]; then
+            echo "No extension change found in this pull request."
+            exit 1
+          fi
+
       - name: Build index
-        run: node scripts/build-index.mjs
+        run: node scripts/build-index.mjs --check
       - name: Check formatting
         run: node -e "JSON.parse(require('fs').readFileSync('index.json','utf8')); console.log('index.json is valid JSON')"
 
@@ -34,6 +63,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          submodules: recursive
       - uses: actions/setup-node@v4
         with:
           node-version: 22

@@ -1,0 +1,15 @@
+﻿# The registry index. Each entry points at a Git submodule under `extensions/`
+# and pins the version the index advertises. This mirrors the Zed model:
+#
+#     [<extension-id>]
+#     submodule = "<extension-id>"
+#     version = "1.0.0"
+#
+# The extension itself lives in its own GitHub repository and is added here as
+# a submodule. When you update an extension, move the submodule forward and
+# bump `version` so it matches `extension.toml` at that commit.
+#
+# The registry is currently empty. Add the first extension with a pull request:
+#
+#     git submodule add https://github.com/you/your-extension extensions/your-extension
+#     (then add the section above)

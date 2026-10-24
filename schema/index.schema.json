@@ -11,7 +11,7 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "name", "version", "files"],
+        "required": ["id", "name", "version", "tarball"],
         "properties": {
           "id": {
             "type": "string",
@@ -31,9 +31,12 @@
           },
           "symbol": { "type": "string" },
           "tint": { "type": "string" },
-          "files": {
-            "type": "object",
-            "additionalProperties": { "type": "string" }
+          "tarball": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^https://codeload\\.github\\.com/"
+            }
           }
         }
       }
