@@ -5,7 +5,7 @@
 3. Edit `extension.toml`. `id` must equal the folder name.
 4. Add your content and open a pull request. One extension per pull request.
 
-Don't edit `index.json`; it is built automatically.
+Don't edit `index.json` or `packages/`; they are built automatically.
 
 | Folder | Content |
 | --- | --- |

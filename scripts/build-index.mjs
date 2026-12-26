@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Builds index.json from extensions/<id>/. --check validates without writing.
-import { readdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
+import { readdirSync, readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { join } from "node:path";
 
 const DIR = "extensions";
@@ -54,6 +55,7 @@ function manifest(text) {
 
 const previous = existsSync(INDEX) ? JSON.parse(readFileSync(INDEX, "utf8")) : { extensions: [] };
 const extensions = [];
+const packages = new Map();
 
 const folders = existsSync(DIR) ? readdirSync(DIR, { withFileTypes: true }).filter((e) => e.isDirectory()) : [];
 for (const { name: id } of folders.sort((a, b) => a.name.localeCompare(b.name))) {
@@ -76,18 +78,22 @@ for (const { name: id } of folders.sort((a, b) => a.name.localeCompare(b.name)))
     if (!/^#[0-9a-fA-F]{6}$/.test(bg ?? "")) errors.push(`${id}/${p}: colors["editor.background"] must be #RRGGBB`);
   }
 
+  const sorted = Object.fromEntries(Object.entries(files).sort(([x], [y]) => (x < y ? -1 : 1)));
+  const body = JSON.stringify({ files: sorted }) + "\n";
   const entry = {
     id, name: m.name, version: m.version, summary: m.description ?? "",
     authors: m.authors ?? [], provides,
-    files: Object.fromEntries(Object.entries(files).sort(([a], [b]) => (a < b ? -1 : 1))),
+    package: `packages/${id}-${m.version}.json`,
+    sha256: createHash("sha256").update(body).digest("hex"),
   };
 
   // The app only offers an update when the version goes up.
   const old = previous.extensions.find((e) => e.id === id);
-  if (old?.files && JSON.stringify(old.files) !== JSON.stringify(entry.files)) {
+  if (old?.sha256 && old.sha256 !== entry.sha256) {
     const newer = String(entry.version).localeCompare(old.version, undefined, { numeric: true }) > 0;
     if (!newer) errors.push(`${id}: files changed, so raise "version" above ${old.version}`);
   }
+  packages.set(entry.package, body);
   extensions.push(entry);
 }
 
@@ -98,5 +104,10 @@ if (errors.length) {
   for (const e of errors) console.error(`error: ${e}`);
   process.exit(1);
 }
-if (!process.argv.includes("--check")) writeFileSync(INDEX, text);
+if (!process.argv.includes("--check")) {
+  mkdirSync("packages", { recursive: true });
+  // Older package files stay, so phones with a cached index can still install.
+  for (const [path, body] of packages) writeFileSync(path, body);
+  writeFileSync(INDEX, text);
+}
 console.log(`OK: ${extensions.length} extension(s)`);
