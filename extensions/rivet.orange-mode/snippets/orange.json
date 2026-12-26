@@ -1,0 +1,13 @@
+{
+  "Orange log": {
+    "prefix": "olog",
+    "scope": "javascript",
+    "body": [
+      "console.log(\"orange\", $1);"
+    ]
+  },
+  "Orange note": {
+    "prefix": "onote",
+    "body": "Orange Mode works!"
+  }
+}

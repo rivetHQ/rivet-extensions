@@ -1,0 +1,7 @@
+id = "rivet.orange-mode"
+name = "Orange Mode"
+version = "1.0.0"
+schema_version = 1
+authors = ["rivetHQ"]
+description = "A warm dark orange theme with a few test snippets."
+provides = ["themes", "snippets"]

@@ -1,0 +1,74 @@
+{
+  "name": "Orange Mode",
+  "type": "dark",
+  "colors": {
+    "editor.background": "#1A120B",
+    "editor.foreground": "#F5E6D3",
+    "editor.lineHighlightBackground": "#2A1C10",
+    "editorCursor.foreground": "#FF8A1F",
+    "editor.selectionBackground": "#5A3410",
+    "editorLineNumber.foreground": "#8A6A4F"
+  },
+  "tokenColors": [
+    {
+      "scope": "comment",
+      "settings": {
+        "foreground": "#9C7A5E"
+      }
+    },
+    {
+      "scope": "string",
+      "settings": {
+        "foreground": "#FFC56B"
+      }
+    },
+    {
+      "scope": "constant.numeric",
+      "settings": {
+        "foreground": "#FF9E64"
+      }
+    },
+    {
+      "scope": "constant.language",
+      "settings": {
+        "foreground": "#FF7A45"
+      }
+    },
+    {
+      "scope": "keyword",
+      "settings": {
+        "foreground": "#FF8A1F"
+      }
+    },
+    {
+      "scope": "entity.name.function",
+      "settings": {
+        "foreground": "#FFD08A"
+      }
+    },
+    {
+      "scope": "entity.name.type",
+      "settings": {
+        "foreground": "#F2A65A"
+      }
+    },
+    {
+      "scope": "entity.name.tag",
+      "settings": {
+        "foreground": "#FF6B35"
+      }
+    },
+    {
+      "scope": "entity.other.attribute-name",
+      "settings": {
+        "foreground": "#FFB454"
+      }
+    },
+    {
+      "scope": "punctuation.definition.tag",
+      "settings": {
+        "foreground": "#B89478"
+      }
+    }
+  ]
+}

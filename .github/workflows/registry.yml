@@ -7,78 +7,49 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
-
-concurrency:
-  group: registry-${{ github.ref }}
-  cancel-in-progress: true
+  contents: read
 
 jobs:
   validate:
-    name: Validate packages
     runs-on: ubuntu-latest
     steps:
-      # Packages are git submodules, so they must be checked out too.
       - uses: actions/checkout@v5
         with:
           fetch-depth: 0
-          submodules: recursive
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-
-      - name: Check one extension per PR
+      - name: At most one extension per PR, index.json untouched
         if: github.event_name == 'pull_request'
         run: |
           base="${{ github.event.pull_request.base.sha }}"
-          ids=$(
-            {
-              # Entries added or removed in extensions.toml
-              git diff --unified=0 "$base" -- extensions.toml \
-                | grep -E '^[+-]\[' || true
-              # Submodule paths touched
-              git diff --name-only "$base" -- extensions \
-                | grep -v '\.gitkeep$' || true
-            } | sort -u | wc -l
-          )
-          echo "Extensions touched: $ids"
-          if [ "$ids" -gt 1 ]; then
-            echo "A pull request may add or update exactly one extension."
-            exit 1
+          changed=$(git diff --name-only "$base...HEAD")
+          count=$(echo "$changed" | { grep '^extensions/.*/' || true; } | cut -d/ -f2 | sort -u | wc -l)
+          if [ "$count" -gt 1 ]; then echo "Change one extension per pull request."; exit 1; fi
+          if [ "$count" -eq 1 ] && echo "$changed" | grep -qx 'index.json'; then
+            echo "Don't edit index.json. It is built after merging."; exit 1
           fi
-          if [ "$ids" -eq 0 ]; then
-            echo "No extension change found in this pull request."
-            exit 1
-          fi
-
-      - name: Build index
-        run: node scripts/build-index.mjs --check
-      - name: Check formatting
-        run: node -e "JSON.parse(require('fs').readFileSync('index.json','utf8')); console.log('index.json is valid JSON')"
+      - run: node scripts/build-index.mjs --check
 
   publish:
-    name: Rebuild index
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: validate
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency: registry-publish
     steps:
       - uses: actions/checkout@v5
         with:
-          fetch-depth: 0
-          submodules: recursive
+          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Rebuild
-        run: node scripts/build-index.mjs
+      - run: node scripts/build-index.mjs
       - name: Commit index
         run: |
-          if git diff --quiet -- index.json; then
-            echo "index.json is already current"
-            exit 0
-          fi
+          if git diff --quiet -- index.json; then exit 0; fi
           git config user.name "rivet-registry[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.json
-          git commit -m "Rebuild registry index"
+          git commit -m "Rebuild registry index" index.json
           git push
