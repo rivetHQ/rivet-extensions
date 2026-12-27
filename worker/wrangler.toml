@@ -11,4 +11,4 @@ crons = ["17 3 * * *"]
 [[d1_databases]]
 binding = "DB"
 database_name = "rivet-extensions"
-database_id = "PASTE_YOUR_D1_ID"
+database_id = "5f3d9c4f-db48-4c4c-8ecc-2ad54173b3da"
