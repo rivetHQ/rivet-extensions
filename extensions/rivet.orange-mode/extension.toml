@@ -1,6 +1,9 @@
 id = "rivet.orange-mode"
 name = "Orange Mode"
-version = "1.0.0"
+version = "1.1.0"
+license = "MIT"
+repository = "https://github.com/rivetHQ/rivet-extensions"
+topics = ["theme", "dark", "orange", "snippets"]
 schema_version = 1
 authors = ["rivetHQ"]
 description = "A warm dark orange theme with a few test snippets."

@@ -1,0 +1,3 @@
+CREATE TABLE IF NOT EXISTS installs (ext TEXT, device TEXT, at INTEGER, PRIMARY KEY (ext, device));
+CREATE TABLE IF NOT EXISTS likes (ext TEXT, device TEXT, PRIMARY KEY (ext, device));
+CREATE TABLE IF NOT EXISTS hits (k TEXT PRIMARY KEY, n INTEGER, expires INTEGER);

@@ -1,0 +1,14 @@
+name = "rivet-extensions-api"
+main = "index.js"
+compatibility_date = "2026-01-01"
+
+[observability]
+enabled = true
+
+[triggers]
+crons = ["17 3 * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "rivet-extensions"
+database_id = "PASTE_YOUR_D1_ID"

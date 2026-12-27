@@ -1,5 +1,3 @@
-#!/usr/bin/env node
-// Builds index.json from extensions/<id>/. --check validates without writing.
 import { readdirSync, readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { join } from "node:path";
@@ -11,7 +9,7 @@ const ID = /^[a-z0-9][a-z0-9._-]{0,79}$/;
 const VERSION = /^\d+\.\d+\.\d+$/;
 const TYPES = new Set([".toml", ".json", ".md", ".txt"]);
 const MAX_PACKAGE = 200 * 1024;
-const MAX_INDEX = 10 * 1024 * 1024; // the app rejects more than 12 MB
+const MAX_INDEX = 10 * 1024 * 1024;
 const FOLDERS = ["themes", "icon-themes", "snippets", "languages", "mcp", "language-servers", "debuggers"];
 const FEATURE = { mcp: "mcp-servers", debuggers: "debug-adapters" };
 
@@ -27,7 +25,6 @@ function readFiles(root, sub = "", out = {}) {
       continue;
     }
     try {
-      // TextDecoder also drops a leading BOM.
       const text = new TextDecoder("utf-8", { fatal: true }).decode(readFileSync(join(root, path)));
       if (path.endsWith(".json")) JSON.parse(text);
       out[path] = text.replace(/\r\n/g, "\n");
@@ -38,8 +35,6 @@ function readFiles(root, sub = "", out = {}) {
   return out;
 }
 
-// Reads the top-level `key = value` lines of a manifest, with # comments
-// and arrays that span several lines.
 function manifest(text) {
   const bare = text.replace(/("(?:\\.|[^"\\\n])*"|'[^'\n]*')|#.*/g, (_, quoted) => quoted ?? "");
   const top = bare.split(/^\s*\[\w[^\]\n"]*\]\s*$/m)[0];
@@ -68,6 +63,22 @@ for (const { name: id } of folders.sort((a, b) => a.name.localeCompare(b.name)))
   if (typeof m.name !== "string" || !m.name.trim()) errors.push(`${id}: "name" is required`);
   if (!VERSION.test(m.version ?? "")) errors.push(`${id}: "version" must look like 1.0.0`);
 
+  if (m.min_rivet !== undefined && !VERSION.test(m.min_rivet)) errors.push(`${id}: "min_rivet" must look like 1.0.0`);
+  for (const doc of ["README.md", "CHANGELOG.md"]) if (!files[doc]?.trim()) errors.push(`${id}: ${doc} is required`);
+  if (typeof m.license !== "string" || !m.license.trim()) errors.push(`${id}: "license" is required`);
+  const repo = m.repository;
+  const gh = typeof repo === "string" && repo.match(/^https:\/\/github\.com\/([\w.-]+\/[\w.-]+?)\/?$/);
+  if (repo !== undefined && !gh) errors.push(`${id}: "repository" must be a https://github.com/owner/name link`);
+  let topics = m.topics;
+  if (!topics?.length && gh) {
+    const headers = process.env.GITHUB_TOKEN ? { authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {};
+    const res = await fetch(`https://api.github.com/repos/${gh[1]}`, { headers }).catch(() => null);
+    topics = res?.ok ? (await res.json()).topics : [];
+  }
+  if (!Array.isArray(topics) || !topics.length || !topics.every((t) => /^[a-z0-9][a-z0-9-]{0,34}$/.test(t))) {
+    errors.push(`${id}: add "topics" (lowercase words), or set them on the GitHub repository`);
+    topics = [];
+  }
   const paths = Object.keys(files);
   const provides = FOLDERS.filter((f) => paths.some((p) => p.startsWith(`${f}/`))).map((f) => FEATURE[f] ?? f);
   if (!provides.length) errors.push(`${id}: add at least one of: ${FOLDERS.join(", ")}`);
@@ -83,17 +94,18 @@ for (const { name: id } of folders.sort((a, b) => a.name.localeCompare(b.name)))
   const body = JSON.stringify({ files: sorted }) + "\n";
   const entry = {
     id, name: m.name, version: m.version, summary: m.description ?? "",
-    authors: m.authors ?? [], provides,
+    authors: m.authors ?? [], provides, min_rivet: m.min_rivet,
+    license: m.license, repository: repo, topics: topics.slice(0, 8),
     package: `packages/${id}-${m.version}.json`,
     sha256: createHash("sha256").update(body).digest("hex"),
   };
 
-  // The app only offers an update when the version goes up.
   const old = previous.extensions.find((e) => e.id === id);
   if (old?.sha256 && old.sha256 !== entry.sha256) {
     const newer = String(entry.version).localeCompare(old.version, undefined, { numeric: true }) > 0;
     if (!newer) errors.push(`${id}: files changed, so raise "version" above ${old.version}`);
   }
+  entry.updated = old?.sha256 === entry.sha256 && old.updated ? old.updated : Date.now();
   packages.set(entry.package, body);
   extensions.push(entry);
 }

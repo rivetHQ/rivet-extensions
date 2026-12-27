@@ -20,4 +20,10 @@ Rules: text files only (`.toml`, `.json`, `.md`, `.txt`, `LICENSE`), 200 KB per
 extension, and only work you have the right to share. To publish an update,
 raise `version` (for example 1.0.0 to 1.0.1).
 
+Optional: `min_rivet = "0.20.0"` in `extension.toml` stops older Rivet versions
+from installing it.
+
+Required in every extension: `README.md`, `CHANGELOG.md`, `license` and `topics`
+(`topics` can instead come from your GitHub `repository`).
+
 To check locally: `node scripts/build-index.mjs --check`

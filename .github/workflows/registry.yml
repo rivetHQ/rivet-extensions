@@ -45,6 +45,8 @@ jobs:
           code=$(curl -sS -o /tmp/previous.json -w '%{http_code}' "$INDEX_URL")
           if [ "$code" = 404 ]; then rm /tmp/previous.json; elif [ "$code" != 200 ]; then echo "HTTP $code"; exit 1; fi
       - run: PREVIOUS_INDEX=/tmp/previous.json node scripts/build-index.mjs --check
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
 
   publish:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
@@ -69,6 +71,8 @@ jobs:
           code=$(curl -sS -o /tmp/previous.json -w '%{http_code}' "$INDEX_URL")
           if [ "$code" = 404 ]; then rm /tmp/previous.json; elif [ "$code" != 200 ]; then echo "HTTP $code"; exit 1; fi
       - run: PREVIOUS_INDEX=/tmp/previous.json node scripts/build-index.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - run: node scripts/sign.mjs
         env:
           REGISTRY_SIGNING_KEY: ${{ secrets.REGISTRY_SIGNING_KEY }}

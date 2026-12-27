@@ -1,4 +1,3 @@
-// Signs dist/index.json with the private key in REGISTRY_SIGNING_KEY.
 import { readFileSync, writeFileSync } from "node:fs";
 import { sign } from "node:crypto";
 
