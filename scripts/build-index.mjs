@@ -5,7 +5,8 @@ import { createHash } from "node:crypto";
 import { join } from "node:path";
 
 const DIR = "extensions";
-const INDEX = "index.json";
+const OUT = "dist";
+const PREVIOUS = process.env.PREVIOUS_INDEX ?? "";
 const ID = /^[a-z0-9][a-z0-9._-]{0,79}$/;
 const VERSION = /^\d+\.\d+\.\d+$/;
 const TYPES = new Set([".toml", ".json", ".md", ".txt"]);
@@ -53,7 +54,7 @@ function manifest(text) {
   return out;
 }
 
-const previous = existsSync(INDEX) ? JSON.parse(readFileSync(INDEX, "utf8")) : { extensions: [] };
+const previous = PREVIOUS && existsSync(PREVIOUS) ? JSON.parse(readFileSync(PREVIOUS, "utf8")) : { extensions: [] };
 const extensions = [];
 const packages = new Map();
 
@@ -97,7 +98,9 @@ for (const { name: id } of folders.sort((a, b) => a.name.localeCompare(b.name)))
   extensions.push(entry);
 }
 
-const text = JSON.stringify({ schema_version: 1, extensions }, null, 2) + "\n";
+const blocked = existsSync("blocked.json") ? JSON.parse(readFileSync("blocked.json", "utf8")) : {};
+const serial = Math.max(Date.now(), (previous.serial ?? 0) + 1);
+const text = JSON.stringify({ schema_version: 1, serial, blocked, extensions }) + "\n";
 if (Buffer.byteLength(text) > MAX_INDEX) errors.push("index.json is larger than 10 MB");
 
 if (errors.length) {
@@ -105,9 +108,8 @@ if (errors.length) {
   process.exit(1);
 }
 if (!process.argv.includes("--check")) {
-  mkdirSync("packages", { recursive: true });
-  // Older package files stay, so phones with a cached index can still install.
-  for (const [path, body] of packages) writeFileSync(path, body);
-  writeFileSync(INDEX, text);
+  mkdirSync(`${OUT}/packages`, { recursive: true });
+  for (const [path, body] of packages) writeFileSync(`${OUT}/${path}`, body);
+  writeFileSync(`${OUT}/index.json`, text);
 }
 console.log(`OK: ${extensions.length} extension(s)`);
