@@ -1,4 +1,4 @@
-const INDEX = "https://rivethq.github.io/rivet-extensions/index.json";
+const INDEX = "https://extensions.nullcats.org/index.json";
 const LIMITS = { GET: 120, POST: 30 };
 
 const reply = (status, body) =>

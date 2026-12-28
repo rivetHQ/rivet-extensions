@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 env:
-  INDEX_URL: https://rivethq.github.io/rivet-extensions/index.json
+  INDEX_URL: https://extensions.nullcats.org/index.json
 
 jobs:
   validate:
@@ -42,8 +42,9 @@ jobs:
           fi
       - name: Fetch the published index
         run: |
-          code=$(curl -sS -o /tmp/previous.json -w '%{http_code}' "$INDEX_URL")
-          if [ "$code" = 404 ]; then rm /tmp/previous.json; elif [ "$code" != 200 ]; then echo "HTTP $code"; exit 1; fi
+          rc=0
+          code=$(curl -sS -o /tmp/previous.json -w '%{http_code}' "$INDEX_URL") || rc=$?
+          if [ "$rc" = 6 ] || [ "$code" = 404 ]; then rm -f /tmp/previous.json; elif [ "$code" != 200 ]; then echo "HTTP $code"; exit 1; fi
       - run: PREVIOUS_INDEX=/tmp/previous.json node scripts/build-index.mjs --check
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -54,8 +55,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      pages: write
-      id-token: write
     concurrency: registry-publish
     environment:
       name: github-pages
@@ -68,15 +67,28 @@ jobs:
           node-version: 22
       - name: Fetch the published index
         run: |
-          code=$(curl -sS -o /tmp/previous.json -w '%{http_code}' "$INDEX_URL")
-          if [ "$code" = 404 ]; then rm /tmp/previous.json; elif [ "$code" != 200 ]; then echo "HTTP $code"; exit 1; fi
+          rc=0
+          code=$(curl -sS -o /tmp/previous.json -w '%{http_code}' "$INDEX_URL") || rc=$?
+          if [ "$rc" = 6 ] || [ "$code" = 404 ]; then rm -f /tmp/previous.json; elif [ "$code" != 200 ]; then echo "HTTP $code"; exit 1; fi
       - run: PREVIOUS_INDEX=/tmp/previous.json node scripts/build-index.mjs
         env:
           GITHUB_TOKEN: ${{ github.token }}
       - run: node scripts/sign.mjs
         env:
           REGISTRY_SIGNING_KEY: ${{ secrets.REGISTRY_SIGNING_KEY }}
-      - uses: actions/upload-pages-artifact@v3
+      - run: echo 'Not found' > dist/404.html
+      - name: Create the Pages project
+        continue-on-error: true
+        uses: cloudflare/wrangler-action@v3
         with:
-          path: dist
-      - uses: actions/deploy-pages@v4
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: "4"
+          command: pages project create rivet-extensions --production-branch=main
+      - name: Deploy
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: "4"
+          command: pages deploy dist --project-name=rivet-extensions --branch=main
