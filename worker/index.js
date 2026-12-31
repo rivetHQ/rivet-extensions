@@ -17,19 +17,29 @@ async function known(id) {
   return (await res.json()).extensions.some((e) => e.id === id);
 }
 
+async function limited(req, env, who) {
+  const minute = Math.floor(Date.now() / 60000);
+  const hit = await env.DB.prepare(
+    "INSERT INTO hits VALUES (?1, 1, ?2) ON CONFLICT(k) DO UPDATE SET n = n + 1 RETURNING n",
+  ).bind(`${who}:${req.method}:${minute}`, minute + 2).first();
+  return hit.n > LIMITS[req.method];
+}
+
 async function handle(req, env, who) {
   const url = new URL(req.url);
+  if (url.pathname === "/v1/stats") {
+    if (req.method !== "GET") return reply(405, { error: "method not allowed" });
+    if (await limited(req, env, who)) return reply(429, { error: "slow down" });
+    const { results } = await env.DB.prepare("SELECT ext, COUNT(*) AS n FROM installs GROUP BY ext").all();
+    return reply(200, { downloads: Object.fromEntries(results.map((r) => [r.ext, r.n])) });
+  }
   const m = url.pathname.match(/^\/v1\/ext\/([a-z0-9][a-z0-9._-]{0,79})(\/install)?$/);
   if (!m) return reply(404, { error: "not found" });
   const [, id, action] = m;
   if (req.method !== (action ? "POST" : "GET")) return reply(405, { error: "method not allowed" });
   if (req.headers.has("origin")) return reply(403, { error: "browser requests are not accepted" });
 
-  const minute = Math.floor(Date.now() / 60000);
-  const hit = await env.DB.prepare(
-    "INSERT INTO hits VALUES (?1, 1, ?2) ON CONFLICT(k) DO UPDATE SET n = n + 1 RETURNING n",
-  ).bind(`${who}:${req.method}:${minute}`, minute + 2).first();
-  if (hit.n > LIMITS[req.method]) return reply(429, { error: "slow down" });
+  if (await limited(req, env, who)) return reply(429, { error: "slow down" });
 
   const raw = req.headers.get("x-rivet-device") ?? "";
   if (!/^[0-9a-f-]{36}$/.test(raw)) return reply(400, { error: "bad device id" });
