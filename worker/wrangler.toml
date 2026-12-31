@@ -1,6 +1,7 @@
 name = "rivet-extensions-api"
 main = "index.js"
 compatibility_date = "2026-01-01"
+routes = [{ pattern = "api.cdn.rivet.nullcats.org", custom_domain = true }]
 
 [observability]
 enabled = true

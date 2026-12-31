@@ -26,4 +26,15 @@ from installing it.
 Required in every extension: `README.md`, `CHANGELOG.md`, `license` and `topics`
 (`topics` can instead come from your GitHub `repository`).
 
+## Icon
+
+Optional, choose one:
+
+- Put `icon.png`, `icon.jpg` or `icon.webp` (square, up to 200 KB) in your
+  extension folder. This is the recommended way.
+- Or add `icon = "https://…"` to `extension.toml`. The host of that link can see
+  the address of everyone who views your extension.
+
+Only use pictures you have the right to share.
+
 To check locally: `node scripts/build-index.mjs --check`

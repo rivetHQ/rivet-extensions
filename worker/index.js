@@ -1,4 +1,4 @@
-const INDEX = "https://extensions.nullcats.org/index.json";
+const INDEX = "https://cdn.rivet.nullcats.org/index.json";
 const LIMITS = { GET: 120, POST: 30 };
 
 const reply = (status, body) =>
@@ -19,7 +19,7 @@ async function known(id) {
 
 async function handle(req, env, who) {
   const url = new URL(req.url);
-  const m = url.pathname.match(/^\/v1\/ext\/([a-z0-9][a-z0-9._-]{0,79})(\/install|\/like)?$/);
+  const m = url.pathname.match(/^\/v1\/ext\/([a-z0-9][a-z0-9._-]{0,79})(\/install)?$/);
   if (!m) return reply(404, { error: "not found" });
   const [, id, action] = m;
   if (req.method !== (action ? "POST" : "GET")) return reply(405, { error: "method not allowed" });
@@ -38,19 +38,9 @@ async function handle(req, env, who) {
 
   if (action === "/install") {
     await env.DB.prepare("INSERT OR IGNORE INTO installs VALUES (?1, ?2, ?3)").bind(id, device, Date.now()).run();
-  } else if (action === "/like") {
-    if (Number(req.headers.get("content-length") ?? 0) > 1) return reply(413, { error: "body too large" });
-    const body = await req.text();
-    if (body !== "1" && body !== "0") return reply(400, { error: "body must be 1 or 0" });
-    const sql = body === "1" ? "INSERT OR IGNORE INTO likes VALUES (?1, ?2)" : "DELETE FROM likes WHERE ext = ?1 AND device = ?2";
-    await env.DB.prepare(sql).bind(id, device).run();
   }
-  const row = await env.DB.prepare(
-    "SELECT (SELECT COUNT(*) FROM installs WHERE ext = ?1) AS downloads," +
-      " (SELECT COUNT(*) FROM likes WHERE ext = ?1) AS likes," +
-      " EXISTS(SELECT 1 FROM likes WHERE ext = ?1 AND device = ?2) AS liked",
-  ).bind(id, device).first();
-  return reply(200, { downloads: row.downloads, likes: row.likes, liked: !!row.liked });
+  const row = await env.DB.prepare("SELECT COUNT(*) AS downloads FROM installs WHERE ext = ?1").bind(id).first();
+  return reply(200, { downloads: row.downloads });
 }
 
 export default {

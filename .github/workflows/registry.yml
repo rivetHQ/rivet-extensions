@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 env:
-  INDEX_URL: https://extensions.nullcats.org/index.json
+  INDEX_URL: https://cdn.rivet.nullcats.org/index.json
 
 jobs:
   validate:

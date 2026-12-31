@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 
 const DIR = "extensions";
 const OUT = "dist";
@@ -9,6 +9,11 @@ const ID = /^[a-z0-9][a-z0-9._-]{0,79}$/;
 const VERSION = /^\d+\.\d+\.\d+$/;
 const TYPES = new Set([".toml", ".json", ".md", ".txt"]);
 const MAX_PACKAGE = 200 * 1024;
+const MAX_ICON = 200 * 1024;
+const ICON = /^icon\.(png|jpg|jpeg|webp)$/;
+const icons = new Map();
+const isImage = (b) => b.subarray(0, 4).toString("hex") === "89504e47" || b.subarray(0, 3).toString("hex") === "ffd8ff" ||
+  (b.subarray(0, 4).toString() === "RIFF" && b.subarray(8, 12).toString() === "WEBP");
 const MAX_INDEX = 10 * 1024 * 1024;
 const FOLDERS = ["themes", "icon-themes", "snippets", "languages", "mcp", "language-servers", "debuggers"];
 const FEATURE = { mcp: "mcp-servers", debuggers: "debug-adapters" };
@@ -18,6 +23,7 @@ const errors = [];
 function readFiles(root, sub = "", out = {}) {
   for (const e of readdirSync(join(root, sub), { withFileTypes: true })) {
     const path = sub ? `${sub}/${e.name}` : e.name;
+    if (!sub && ((e.isFile() && ICON.test(e.name)) || (e.isDirectory() && e.name === "images"))) continue;
     if (e.isDirectory() && !e.name.startsWith(".")) { readFiles(root, path, out); continue; }
     const type = e.name.slice(e.name.lastIndexOf(".")).toLowerCase();
     if (!e.isFile() || e.name.startsWith(".") || !(TYPES.has(type) || e.name === "LICENSE")) {
@@ -100,8 +106,37 @@ for (const { name: id } of folders.sort((a, b) => a.name.localeCompare(b.name)))
     sha256: createHash("sha256").update(body).digest("hex"),
   };
 
+  const iconFiles = readdirSync(join(DIR, id)).filter((n) => ICON.test(n));
+  if (iconFiles.length > 1 || (iconFiles.length && m.icon !== undefined)) errors.push(`${id}: give one icon, a file or an "icon" link`);
+  else if (iconFiles.length) {
+    const bytes = readFileSync(join(DIR, id, iconFiles[0]));
+    if (!isImage(bytes) || bytes.length > MAX_ICON) errors.push(`${id}: the icon must be a PNG, JPEG or WebP up to 200 KB`);
+    entry.icon = `icons/${id}-${m.version}.${iconFiles[0].split(".")[1]}`;
+    entry.icon_sha256 = createHash("sha256").update(bytes).digest("hex");
+    icons.set(entry.icon, bytes);
+  } else if (m.icon !== undefined) {
+    if (!/^https:\/\/[^\s"]{1,300}$/.test(m.icon)) errors.push(`${id}: "icon" must be an https link`);
+    entry.icon = m.icon;
+  }
+
+  const shots = existsSync(join(DIR, id, "images")) ? readdirSync(join(DIR, id, "images")).sort() : [];
+  if (shots.length > 4) errors.push(`${id}: at most 4 images`);
+  for (const file of shots) {
+    const bytes = readFileSync(join(DIR, id, "images", file));
+    if (!/^[A-Za-z0-9._-]+\.(png|jpg|jpeg|webp)$/.test(file) || !isImage(bytes) || bytes.length > 300 * 1024) {
+      errors.push(`${id}/images/${file}: must be a PNG, JPEG or WebP up to 300 KB`);
+    }
+    entry.images ??= {};
+    entry.images[`images/${file}`] = createHash("sha256").update(bytes).digest("hex");
+    icons.set(`images/${id}-${m.version}/${file}`, bytes);
+  }
+  for (const [, path] of (files["README.md"] ?? "").matchAll(/!\[[^\]]*\]\(([^)]*)\)/g)) {
+    if (!entry.images?.[path]) errors.push(`${id}: README image "${path}" must be a file in images/`);
+  }
+
   const old = previous.extensions.find((e) => e.id === id);
-  if (old?.sha256 && old.sha256 !== entry.sha256) {
+  const changed = old?.sha256 && (old.sha256 !== entry.sha256 || (old.icon_sha256 && old.icon_sha256 !== entry.icon_sha256) || JSON.stringify(old.images) !== JSON.stringify(entry.images));
+  if (changed) {
     const newer = String(entry.version).localeCompare(old.version, undefined, { numeric: true }) > 0;
     if (!newer) errors.push(`${id}: files changed, so raise "version" above ${old.version}`);
   }
@@ -122,6 +157,10 @@ if (errors.length) {
 if (!process.argv.includes("--check")) {
   mkdirSync(`${OUT}/packages`, { recursive: true });
   for (const [path, body] of packages) writeFileSync(`${OUT}/${path}`, body);
+  for (const [path, bytes] of icons) {
+    mkdirSync(dirname(`${OUT}/${path}`), { recursive: true });
+    writeFileSync(`${OUT}/${path}`, bytes);
+  }
   writeFileSync(`${OUT}/index.json`, text);
 }
 console.log(`OK: ${extensions.length} extension(s)`);
